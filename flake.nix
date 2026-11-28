@@ -87,6 +87,13 @@
             ./server2.nix
           ];
         };
+        "stas@stas2" = makeOverridableHomeConfiguration {
+          username = "stas";
+          extraModules = [
+            ./home.nix
+            ./wsl.nix
+          ];
+        };
         admAsunkinSS = makeOverridableHomeConfiguration {
           username = "admAsunkinSS";
           extraModules = [ ./work.nix ];
