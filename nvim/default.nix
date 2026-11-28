@@ -21,6 +21,9 @@ in
     withRuby = false;
     withPython3 = false;
 
+    # Don't add wl-clipboard
+    waylandSupport = false;
+
     # Set neovim as the default EDITOR
     defaultEditor = true;
 
