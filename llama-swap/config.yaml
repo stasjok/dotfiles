@@ -36,6 +36,7 @@ apiKeys:
 
 macros:
   "llama-server": "c:/Users/Stas/AppData/Local/Programs/llama.cpp/llama-server.exe"
+  "context": 131072
 
   # Common throughput / cache settings from config.ini
   "llama-flags": "--batch-size 2048 --ubatch-size 2048 --cache-type-k q8_0 --cache-type-v q8_0 --cache-ram 4096 --load-mode none --moe-cache-cpu-share 0.97 --fit-target 768 --warmup off"
@@ -59,7 +60,7 @@ models:
       ${llama-server} --port ${PORT}
       ${llama-flags}
       --model c:/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
-      --ctx-size 131072
+      --ctx-size ${context}
       ${chat-qwen-sharp}
       --mmproj c:/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/mmproj-F16.gguf
       ${spec-mtp-ngram}
@@ -70,6 +71,7 @@ models:
       in:  [text, image]
       out: [text]
       tools: true
+      context: ${context}
     concurrencyLimit: 1
 
   qwen3.6-35b-a3b:vision:
@@ -77,7 +79,7 @@ models:
       ${llama-server} --port ${PORT}
       ${llama-flags}
       --model c:/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
-      --ctx-size 131072
+      --ctx-size ${context}
       ${chat-qwen-sharp}
       --mmproj c:/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/mmproj-F16.gguf
       ${spec-mtp-ngram}
@@ -88,14 +90,17 @@ models:
       in:  [text, image]
       out: [text]
       tools: true
+      context: ${context}
     concurrencyLimit: 1
 
   qwen3.6-35b-a3b:context:
+    macros:
+      context: 184320
     cmd: |
       ${llama-server} --port ${PORT}
       ${llama-flags}
       --model c:/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
-      --ctx-size 184320
+      --ctx-size ${context}
       ${chat-qwen-sharp}
       --mmproj c:/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/mmproj-F16.gguf
       ${spec-mtp-ngram}
@@ -106,6 +111,7 @@ models:
       in:  [text, image]
       out: [text]
       tools: true
+      context: ${context}
     concurrencyLimit: 1
 
   # ── Tiel Coder 35B A3B ───────────────────────────────────────────────────
@@ -114,7 +120,7 @@ models:
       ${llama-server} --port ${PORT}
       ${llama-flags}
       --model c:/models/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/Tiel-Coder-35B-A3B-MTP-UD-Q4_K_XL.gguf
-      --ctx-size 131072
+      --ctx-size ${context}
       --mmproj c:/models/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/mmproj-BF16.gguf
       ${spec-mtp-ngram}
       --n-cpu-moe 40
@@ -124,6 +130,7 @@ models:
       in:  [text, image]
       out: [text]
       tools: true
+      context: ${context}
     concurrencyLimit: 1
 
   tiel-coder-35b-a3b:vision:
@@ -131,7 +138,7 @@ models:
       ${llama-server} --port ${PORT}
       ${llama-flags}
       --model c:/models/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/Tiel-Coder-35B-A3B-MTP-UD-Q4_K_XL.gguf
-      --ctx-size 131072
+      --ctx-size ${context}
       --mmproj c:/models/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/mmproj-BF16.gguf
       ${spec-mtp-ngram}
       --n-cpu-moe 40
@@ -141,14 +148,17 @@ models:
       in:  [text, image]
       out: [text]
       tools: true
+      context: ${context}
     concurrencyLimit: 1
 
   tiel-coder-35b-a3b:context:
+    macros:
+      context: 194560
     cmd: |
       ${llama-server} --port ${PORT}
       ${llama-flags}
       --model c:/models/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/Tiel-Coder-35B-A3B-MTP-UD-Q4_K_XL.gguf
-      --ctx-size 194560
+      --ctx-size ${context}
       --mmproj c:/models/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/mmproj-BF16.gguf
       ${spec-mtp-ngram}
       --n-cpu-moe 40
@@ -158,6 +168,7 @@ models:
       in:  [text, image]
       out: [text]
       tools: true
+      context: ${context}
     concurrencyLimit: 1
 
   # ── KAT Coder V2.5 Dev ───────────────────────────────────────────────────
@@ -166,7 +177,7 @@ models:
       ${llama-server} --port ${PORT}
       ${llama-flags}
       --model c:/models/gbuzhf/KAT-Coder-V2.5-Dev-MTP-GGUF/Kwaipilot_KAT-Coder-V2.5-Dev-MTP-APEX-I-Quality.gguf
-      --ctx-size 131072
+      --ctx-size ${context}
       ${chat-qwen-unsloth}
       ${spec-mtp-ngram}
       --n-cpu-moe 40
@@ -176,14 +187,17 @@ models:
       in:  [text]
       out: [text]
       tools: true
+      context: ${context}
     concurrencyLimit: 1
 
   kat-coder-v2.5-dev:context:
+    macros:
+      context: 184320
     cmd: |
       ${llama-server} --port ${PORT}
       ${llama-flags}
       --model c:/models/gbuzhf/KAT-Coder-V2.5-Dev-MTP-GGUF/Kwaipilot_KAT-Coder-V2.5-Dev-MTP-APEX-I-Quality.gguf
-      --ctx-size 184320
+      --ctx-size ${context}
       ${chat-qwen-unsloth}
       ${spec-mtp-ngram}
       --n-cpu-moe 40
@@ -193,15 +207,18 @@ models:
       in:  [text]
       out: [text]
       tools: true
+      context: ${context}
     concurrencyLimit: 1
 
   # ── Ornith 1.5 9B ────────────────────────────────────────────────────────
   ornith-1.5-9b:
+    macros:
+      context: 107520
     cmd: |
       ${llama-server} --port ${PORT}
       ${llama-flags}
       --model c:/models/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/Ornith-1.5-9B-MTP-IQ4_XS.gguf
-      --ctx-size 107520
+      --ctx-size ${context}
       ${chat-qwen-unsloth}
       --mmproj c:/models/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/mmproj-Ornith-1.5-9B-BF16.gguf
       ${spec-ornith}
@@ -210,14 +227,17 @@ models:
       in:  [text, image]
       out: [text]
       tools: true
+      context: ${context}
     concurrencyLimit: 1
 
   ornith-1.5-9b:vision:
+    macros:
+      context: 76800
     cmd: |
       ${llama-server} --port ${PORT}
       ${llama-flags}
       --model c:/models/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/Ornith-1.5-9B-MTP-IQ4_XS.gguf
-      --ctx-size 76800
+      --ctx-size ${context}
       ${chat-qwen-unsloth}
       --mmproj c:/models/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/mmproj-Ornith-1.5-9B-BF16.gguf
       ${spec-ornith}
@@ -226,9 +246,12 @@ models:
       in:  [text, image]
       out: [text]
       tools: true
+      context: ${context}
     concurrencyLimit: 1
 
   ornith-1.5-9b:context:
+    macros:
+      context: 163840
     cmd: |
       ${llama-server} --port ${PORT}
       ${llama-flags}
@@ -242,6 +265,7 @@ models:
       in:  [text, image]
       out: [text]
       tools: true
+      context: ${context}
     concurrencyLimit: 1
 
   # ── Gemma 4 26B A4B ──────────────────────────────────────────────────────
@@ -250,7 +274,7 @@ models:
       ${llama-server} --port ${PORT}
       ${llama-flags}
       --model c:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf
-      --ctx-size 131072
+      --ctx-size ${context}
       --mmproj c:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/mmproj-F16.gguf
       ${spec-mtp-ngram}
       --spec-draft-model c:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/mtp-gemma-4-26B-A4B-it.gguf
@@ -260,6 +284,7 @@ models:
       in:  [text, image]
       out: [text]
       tools: true
+      context: ${context}
     concurrencyLimit: 1
 
   gemma-4-26b-a4b:vision:
@@ -267,7 +292,7 @@ models:
       ${llama-server} --port ${PORT}
       ${llama-flags}
       --model c:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf
-      --ctx-size 131072
+      --ctx-size ${context}
       --mmproj c:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/mmproj-F16.gguf
       ${spec-mtp-ngram}
       --spec-draft-model c:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/mtp-gemma-4-26B-A4B-it.gguf
@@ -277,14 +302,17 @@ models:
       in:  [text, image]
       out: [text]
       tools: true
+      context: ${context}
     concurrencyLimit: 1
 
   gemma-4-26b-a4b:context:
+    macros:
+      context: 184320
     cmd: |
       ${llama-server} --port ${PORT}
       ${llama-flags}
       --model c:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf
-      --ctx-size 184320
+      --ctx-size ${context}
       --mmproj c:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/mmproj-F16.gguf
       ${spec-mtp-ngram}
       --spec-draft-model c:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/mtp-gemma-4-26B-A4B-it.gguf
@@ -294,15 +322,18 @@ models:
       in:  [text, image]
       out: [text]
       tools: true
+      context: ${context}
     concurrencyLimit: 1
 
   # ── Gemma 4 12B ──────────────────────────────────────────────────────────
   gemma-4-12b:
+    macros:
+      context: 71680
     cmd: |
       ${llama-server} --port ${PORT}
       ${llama-flags}
       --model c:/models/unsloth/gemma-4-12B-it-qat-GGUF/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf
-      --ctx-size 71680
+      --ctx-size ${context}
       --mmproj c:/models/unsloth/gemma-4-12B-it-qat-GGUF/mmproj-F16.gguf
       ${spec-gemma12b}
       --spec-draft-model c:/models/unsloth/gemma-4-12B-it-qat-GGUF/mtp-gemma-4-12B-it.gguf
@@ -311,14 +342,17 @@ models:
       in:  [text, image]
       out: [text]
       tools: true
+      context: ${context}
     concurrencyLimit: 1
 
   gemma-4-12b:vision:
+    macros:
+      context: 53248
     cmd: |
       ${llama-server} --port ${PORT}
       ${llama-flags}
       --model c:/models/unsloth/gemma-4-12B-it-qat-GGUF/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf
-      --ctx-size 53248
+      --ctx-size ${context}
       --mmproj c:/models/unsloth/gemma-4-12B-it-qat-GGUF/mmproj-F16.gguf
       ${spec-gemma12b}
       --spec-draft-model c:/models/unsloth/gemma-4-12B-it-qat-GGUF/mtp-gemma-4-12B-it.gguf
@@ -327,14 +361,17 @@ models:
       in:  [text, image]
       out: [text]
       tools: true
+      context: ${context}
     concurrencyLimit: 1
 
   gemma-4-12b:context:
+    macros:
+      context: 112640
     cmd: |
       ${llama-server} --port ${PORT}
       ${llama-flags}
       --model c:/models/unsloth/gemma-4-12B-it-qat-GGUF/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf
-      --ctx-size 112640
+      --ctx-size ${context}
       --mmproj c:/models/unsloth/gemma-4-12B-it-qat-GGUF/mmproj-F16.gguf
       ${spec-gemma12b}
       --spec-draft-model c:/models/unsloth/gemma-4-12B-it-qat-GGUF/mtp-gemma-4-12B-it.gguf
@@ -343,15 +380,18 @@ models:
       in:  [text, image]
       out: [text]
       tools: true
+      context: ${context}
     concurrencyLimit: 1
 
   # ── LFM 2.5 24B A2B (audio) ─────────────────────────────────────────────
   lfm2.5-24b-a2b:
+    macros:
+      context: 204800
     cmd: |
       ${llama-server} --port ${PORT}
       ${llama-flags}
       --model c:/models/mudler/LFM2.5-24B-A2B-APEX-GGUF/LFM2.5-24B-A2B-APEX-I-Quality.gguf
-      --ctx-size 204800
+      --ctx-size ${context}
       ${spec-mtp-ngram}
       --cpu-moe
       --moe-cache-mib 4400
@@ -359,6 +399,7 @@ models:
       in:  [text]
       out: [text]
       tools: true
+      context: ${context}
     concurrencyLimit: 1
 
   # ── Mellum 2.1 12B A2.5B ─────────────────────────────────────────────────
@@ -367,7 +408,7 @@ models:
       ${llama-server} --port ${PORT}
       ${llama-flags}
       --model c:/models/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF/mtp/Mellum2.1-12B-A2.5B-Thinking-MTP-Q4_K_M.gguf
-      --ctx-size 131072
+      --ctx-size ${context}
       ${spec-mellum}
       --n-cpu-moe 7
       --cache-ram 8192
@@ -375,19 +416,23 @@ models:
       in:  [text]
       out: [text]
       tools: true
+      context: ${context}
     concurrencyLimit: 1
 
   # ── Flint ────────────────────────────────────────────────────────────────
   flint:
+    macros:
+      context: 143360
     cmd: |
       ${llama-server} --port ${PORT}
       ${llama-flags}
       --model c:/models/unsloth/flint-GGUF/flint-UD-Q4_K_XL.gguf
-      --ctx-size 143360
+      --ctx-size ${context}
       ${spec-mtp-ngram}
       --n-cpu-moe 40
     capabilities:
       in:  [text]
       out: [text]
       tools: true
+      context: ${context}
     concurrencyLimit: 1
