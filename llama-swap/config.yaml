@@ -354,8 +354,8 @@ models:
       --cpu-moe
       --moe-cache-mib 4400
     capabilities:
-      in:  [text, audio]
-      out: [text, audio]
+      in:  [text]
+      out: [text]
       tools: true
     concurrencyLimit: 1
 
