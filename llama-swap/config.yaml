@@ -35,7 +35,7 @@ apiKeys:
 # ── Reusable snippets ────────────────────────────────────────────────────────
 
 macros:
-  "llama-server": "c:/Users/Stas/AppData/Local/Programs/llama.cpp/llama-server.exe"
+  "llama-server": "c:/Users/Stas/AppData/Local/Programs/llama.cpp/llama.exe serve"
   "context": 131072
 
   # Common throughput / cache settings from config.ini
