@@ -1,60 +1,40 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mostlygeek/llama-swap/refs/heads/main/config-schema.json
-#
-# llama-swap configuration — migrated from llama.cpp config.ini + models.ini
-#
-# Key migrations:
-#   sleep-idle-seconds = 3600   →  globalTTL: 3600
-#   api-key = llama.cpp/api     →  apiKeys
-#   parallel = 1                →  per-model concurrencyLimit: 1
-#   models-max = 1              →  default single-group router (swap: true)
-#   host / port                 →  set via -listen CLI flag (not in config)
-#
-# Startup:
-#   llama-swap -config config.yaml -listen 0.0.0.0:8080
-#
-# Notes:
-#   - Paths preserved from models.ini (Windows-style). Adjust if your FS differs.
-#   - Chat templates use --jinja. If your llama-server build needs an explicit
-#     --chat-template-file flag, add it to the cmd.
-#   - setParamsByID variants are not needed: each :vision/:context variant is
-#     its own model entry (server-level params differ, not request-body params).
-
-# ── Global behaviour ──────────────────────────────────────────────────────────
-
-globalTTL: 3600           # from sleep-idle-seconds = 3600
-unloadTimeout: 10
-logLevel: info
-healthCheckTimeout: 300   # large models need more than the 120s default
-sendLoadingState: true    # show loading progress in the UI for big models
-
-startPort: 18080
+globalTTL: 3600
+unloadTimeout: 15
+healthCheckTimeout: 180
 
 apiKeys:
-  - "llama.cpp/api"
-
-# ── Reusable snippets ────────────────────────────────────────────────────────
+  - llama.cpp/api
 
 macros:
-  "llama-server": "c:/Users/Stas/AppData/Local/Programs/llama.cpp/llama.exe serve"
-  "context": 131072
+  llama-server: c:/Users/Stas/AppData/Local/Programs/llama.cpp/llama.exe serve
+  llama-flags: >
+    --load-mode none
+    --batch-size 2048
+    --ubatch-size 2048
+    --cache-type-k q8_0
+    --cache-type-v q8_0
+    --cache-ram 4096
+    --moe-cache-cpu-share 0.97
+    --fit-target 768
+    --fit off
+    --no-warmup
+    --spec-type ngram-mod
+    --spec-draft-p-min 0.75
+    --spec-draft-n-max 2
+    --spec-ngram-mod-n-match 24
+    --spec-ngram-mod-n-min 8
+    --spec-ngram-mod-n-max 16
+  context: 131072
 
-  # Common throughput / cache settings from config.ini
-  "llama-flags": "--batch-size 2048 --ubatch-size 2048 --cache-type-k q8_0 --cache-type-v q8_0 --cache-ram 4096 --load-mode none --moe-cache-cpu-share 0.97 --fit-target 768 --fit off --no-warmup --spec-type ngram-mod --spec-draft-p-min 0.75 --spec-draft-n-max 2 --spec-ngram-mod-n-match 24 --spec-ngram-mod-n-min 8 --spec-ngram-mod-n-max 16"
+  spec-mtp-ngram: --spec-type draft-mtp,ngram-mod --spec-draft-p-min 0.75 --spec-draft-n-max 2 --spec-ngram-mod-n-match 24 --spec-ngram-mod-n-min 8 --spec-ngram-mod-n-max 16
+  spec-ornith: --spec-type draft-mtp,ngram-mod --spec-draft-p-min 0.75 --spec-draft-n-max 3 --spec-ngram-mod-n-match 24 --spec-ngram-mod-n-min 8 --spec-ngram-mod-n-max 36
+  spec-gemma12b: --spec-type draft-mtp,ngram-mod --spec-draft-p-min 0.75 --spec-draft-n-max 4 --spec-ngram-mod-n-match 24 --spec-ngram-mod-n-min 8 --spec-ngram-mod-n-max 36
+  spec-mellum: --spec-type draft-mtp,ngram-mod --spec-draft-p-min 0.75 --spec-draft-n-max 1 --spec-ngram-mod-n-match 24 --spec-ngram-mod-n-min 8 --spec-ngram-mod-n-max 36
 
-  # Speculative decoding — all params from config.ini, per-model overrides included
-  "spec-mtp-ngram":  "--spec-type draft-mtp,ngram-mod --spec-draft-p-min 0.75 --spec-draft-n-max 2 --spec-ngram-mod-n-match 24 --spec-ngram-mod-n-min 8 --spec-ngram-mod-n-max 16"
-  "spec-ornith":     "--spec-type draft-mtp,ngram-mod --spec-draft-p-min 0.75 --spec-draft-n-max 3 --spec-ngram-mod-n-match 24 --spec-ngram-mod-n-min 8 --spec-ngram-mod-n-max 36"
-  "spec-gemma12b":   "--spec-type draft-mtp,ngram-mod --spec-draft-p-min 0.75 --spec-draft-n-max 4 --spec-ngram-mod-n-match 24 --spec-ngram-mod-n-min 8 --spec-ngram-mod-n-max 36"
-  "spec-mellum":     "--spec-type draft-mtp,ngram-mod --spec-draft-p-min 0.75 --spec-draft-n-max 1 --spec-ngram-mod-n-match 24 --spec-ngram-mod-n-min 8 --spec-ngram-mod-n-max 36"
-
-  # Chat template paths
-  "chat-qwen-sharp":  "--chat-template-file c:/Users/Stas/AppData/Roaming/llama.cpp/qwen_sharp_chat_template.jinja"
-  "chat-qwen-unsloth": "--chat-template-file c:/Users/Stas/AppData/Roaming/llama.cpp/qwen3.6_unsloth.jinja"
-
-# ── Models ────────────────────────────────────────────────────────────────────
+  chat-qwen-sharp: --chat-template-file c:/Users/Stas/AppData/Roaming/llama.cpp/qwen_sharp_chat_template.jinja
+  chat-qwen-unsloth: --chat-template-file c:/Users/Stas/AppData/Roaming/llama.cpp/qwen3.6_unsloth.jinja
 
 models:
-  # ── Qwen3.6 35B A3B ──────────────────────────────────────────────────────
   qwen3.6-35b-a3b:
     cmd: |
       ${llama-server} --port ${PORT}
@@ -69,11 +49,10 @@ models:
       --moe-cache-mib 2500
       --cache-ram 2048
     capabilities:
-      in:  [text, image]
+      in: [text, image]
       out: [text]
       tools: true
       context: ${context}
-    concurrencyLimit: 1
 
   qwen3.6-35b-a3b:vision:
     cmd: |
@@ -88,11 +67,10 @@ models:
       --moe-cache-mib 1600
       --cache-ram 2048
     capabilities:
-      in:  [text, image]
+      in: [text, image]
       out: [text]
       tools: true
       context: ${context}
-    concurrencyLimit: 1
 
   qwen3.6-35b-a3b:context:
     macros:
@@ -110,13 +88,11 @@ models:
       --moe-cache-mib 1300
       --cache-ram 2048
     capabilities:
-      in:  [text, image]
+      in: [text, image]
       out: [text]
       tools: true
       context: ${context}
-    concurrencyLimit: 1
 
-  # ── Tiel Coder 35B A3B ───────────────────────────────────────────────────
   tiel-coder-35b-a3b:
     cmd: |
       ${llama-server} --port ${PORT}
@@ -130,11 +106,10 @@ models:
       --moe-cache-mib 2600
       --cache-ram 2048
     capabilities:
-      in:  [text, image]
+      in: [text, image]
       out: [text]
       tools: true
       context: ${context}
-    concurrencyLimit: 1
 
   tiel-coder-35b-a3b:vision:
     cmd: |
@@ -148,11 +123,10 @@ models:
       --moe-cache-mib 1800
       --cache-ram 2048
     capabilities:
-      in:  [text, image]
+      in: [text, image]
       out: [text]
       tools: true
       context: ${context}
-    concurrencyLimit: 1
 
   tiel-coder-35b-a3b:context:
     macros:
@@ -168,13 +142,11 @@ models:
       --moe-cache-mib 1300
       --cache-ram 2048
     capabilities:
-      in:  [text, image]
+      in: [text, image]
       out: [text]
       tools: true
       context: ${context}
-    concurrencyLimit: 1
 
-  # ── KAT Coder V2.5 Dev ───────────────────────────────────────────────────
   kat-coder-v2.5-dev:
     cmd: |
       ${llama-server} --port ${PORT}
@@ -187,11 +159,10 @@ models:
       --moe-cache-mib 2500
       --cache-ram 2048
     capabilities:
-      in:  [text]
+      in: [text]
       out: [text]
       tools: true
       context: ${context}
-    concurrencyLimit: 1
 
   kat-coder-v2.5-dev:context:
     macros:
@@ -207,13 +178,11 @@ models:
       --moe-cache-mib 1300
       --cache-ram 2048
     capabilities:
-      in:  [text]
+      in: [text]
       out: [text]
       tools: true
       context: ${context}
-    concurrencyLimit: 1
 
-  # ── Ornith 1.5 9B ────────────────────────────────────────────────────────
   ornith-1.5-9b:
     macros:
       context: 107520
@@ -228,11 +197,10 @@ models:
       ${spec-ornith}
       --cache-ram 8192
     capabilities:
-      in:  [text, image]
+      in: [text, image]
       out: [text]
       tools: true
       context: ${context}
-    concurrencyLimit: 1
 
   ornith-1.5-9b:vision:
     macros:
@@ -247,11 +215,10 @@ models:
       ${spec-ornith}
       --cache-ram 8192
     capabilities:
-      in:  [text, image]
+      in: [text, image]
       out: [text]
       tools: true
       context: ${context}
-    concurrencyLimit: 1
 
   ornith-1.5-9b:context:
     macros:
@@ -267,13 +234,11 @@ models:
       ${spec-ornith}
       --cache-ram 8192
     capabilities:
-      in:  [text, image]
+      in: [text, image]
       out: [text]
       tools: true
       context: ${context}
-    concurrencyLimit: 1
 
-  # ── Gemma 4 26B A4B ──────────────────────────────────────────────────────
   gemma-4-26b-a4b:
     cmd: |
       ${llama-server} --port ${PORT}
@@ -287,11 +252,10 @@ models:
       --cpu-moe
       --moe-cache-mib 2800
     capabilities:
-      in:  [text, image]
+      in: [text, image]
       out: [text]
       tools: true
       context: ${context}
-    concurrencyLimit: 1
 
   gemma-4-26b-a4b:vision:
     cmd: |
@@ -305,11 +269,10 @@ models:
       --cpu-moe
       --moe-cache-mib 1700
     capabilities:
-      in:  [text, image]
+      in: [text, image]
       out: [text]
       tools: true
       context: ${context}
-    concurrencyLimit: 1
 
   gemma-4-26b-a4b:context:
     macros:
@@ -325,13 +288,11 @@ models:
       --cpu-moe
       --moe-cache-mib 1400
     capabilities:
-      in:  [text, image]
+      in: [text, image]
       out: [text]
       tools: true
       context: ${context}
-    concurrencyLimit: 1
 
-  # ── Gemma 4 12B ──────────────────────────────────────────────────────────
   gemma-4-12b:
     macros:
       context: 71680
@@ -346,11 +307,10 @@ models:
       --spec-draft-model c:/models/unsloth/gemma-4-12B-it-qat-GGUF/mtp-gemma-4-12B-it.gguf
       --cache-ram 8192
     capabilities:
-      in:  [text, image]
+      in: [text, image]
       out: [text]
       tools: true
       context: ${context}
-    concurrencyLimit: 1
 
   gemma-4-12b:vision:
     macros:
@@ -365,11 +325,10 @@ models:
       --spec-draft-model c:/models/unsloth/gemma-4-12B-it-qat-GGUF/mtp-gemma-4-12B-it.gguf
       --cache-ram 8192
     capabilities:
-      in:  [text, image]
+      in: [text, image]
       out: [text]
       tools: true
       context: ${context}
-    concurrencyLimit: 1
 
   gemma-4-12b:context:
     macros:
@@ -385,13 +344,11 @@ models:
       --spec-draft-model c:/models/unsloth/gemma-4-12B-it-qat-GGUF/mtp-gemma-4-12B-it.gguf
       --cache-ram 8192
     capabilities:
-      in:  [text, image]
+      in: [text, image]
       out: [text]
       tools: true
       context: ${context}
-    concurrencyLimit: 1
 
-  # ── LFM 2.5 24B A2B (audio) ─────────────────────────────────────────────
   lfm2.5-24b-a2b:
     macros:
       context: 204800
@@ -403,13 +360,11 @@ models:
       --cpu-moe
       --moe-cache-mib 4400
     capabilities:
-      in:  [text]
+      in: [text]
       out: [text]
       tools: true
       context: ${context}
-    concurrencyLimit: 1
 
-  # ── Mellum 2.1 12B A2.5B ─────────────────────────────────────────────────
   mellum2.1-12b-a2.5b:
     cmd: |
       ${llama-server} --port ${PORT}
@@ -420,13 +375,11 @@ models:
       --n-cpu-moe 7
       --cache-ram 8192
     capabilities:
-      in:  [text]
+      in: [text]
       out: [text]
       tools: true
       context: ${context}
-    concurrencyLimit: 1
 
-  # ── Flint ────────────────────────────────────────────────────────────────
   flint:
     macros:
       context: 143360
@@ -437,8 +390,9 @@ models:
       --ctx-size ${context}
       --n-cpu-moe 40
     capabilities:
-      in:  [text]
+      in: [text]
       out: [text]
       tools: true
       context: ${context}
-    concurrencyLimit: 1
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mostlygeek/llama-swap/refs/tags/v278/docs/config-schema.json
