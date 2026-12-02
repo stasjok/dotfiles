@@ -60,7 +60,7 @@ models:
       --n-cpu-moe 40
       --moe-cache-mib 2500
       --cache-ram 2048
-    capabilities:
+    capabilities: &vision
       in: [text, image]
       out: [text]
       tools: true
@@ -78,11 +78,7 @@ models:
       --n-cpu-moe 40
       --moe-cache-mib 1600
       --cache-ram 2048
-    capabilities:
-      in: [text, image]
-      out: [text]
-      tools: true
-      context: ${context}
+    capabilities: *vision
 
   qwen3.6-35b-a3b:context:
     macros:
@@ -99,11 +95,7 @@ models:
       --n-cpu-moe 40
       --moe-cache-mib 1300
       --cache-ram 2048
-    capabilities:
-      in: [text, image]
-      out: [text]
-      tools: true
-      context: ${context}
+    capabilities: *vision
 
   tiel-coder-35b-a3b:
     cmd: |
@@ -117,11 +109,7 @@ models:
       --n-cpu-moe 40
       --moe-cache-mib 2600
       --cache-ram 2048
-    capabilities:
-      in: [text, image]
-      out: [text]
-      tools: true
-      context: ${context}
+    capabilities: *vision
 
   tiel-coder-35b-a3b:vision:
     cmd: |
@@ -134,11 +122,7 @@ models:
       --n-cpu-moe 40
       --moe-cache-mib 1800
       --cache-ram 2048
-    capabilities:
-      in: [text, image]
-      out: [text]
-      tools: true
-      context: ${context}
+    capabilities: *vision
 
   tiel-coder-35b-a3b:context:
     macros:
@@ -153,11 +137,7 @@ models:
       --n-cpu-moe 40
       --moe-cache-mib 1300
       --cache-ram 2048
-    capabilities:
-      in: [text, image]
-      out: [text]
-      tools: true
-      context: ${context}
+    capabilities: *vision
 
   kat-coder-v2.5-dev:
     cmd: |
@@ -170,7 +150,7 @@ models:
       --n-cpu-moe 40
       --moe-cache-mib 2500
       --cache-ram 2048
-    capabilities:
+    capabilities: &text
       in: [text]
       out: [text]
       tools: true
@@ -189,11 +169,7 @@ models:
       --n-cpu-moe 40
       --moe-cache-mib 1300
       --cache-ram 2048
-    capabilities:
-      in: [text]
-      out: [text]
-      tools: true
-      context: ${context}
+    capabilities: *text
 
   ornith-1.5-9b:
     macros:
@@ -208,11 +184,7 @@ models:
       --no-mmproj-offload
       ${spec-ornith}
       --cache-ram 8192
-    capabilities:
-      in: [text, image]
-      out: [text]
-      tools: true
-      context: ${context}
+    capabilities: *vision
 
   ornith-1.5-9b:vision:
     macros:
@@ -226,11 +198,7 @@ models:
       --mmproj c:/models/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/mmproj-Ornith-1.5-9B-BF16.gguf
       ${spec-ornith}
       --cache-ram 8192
-    capabilities:
-      in: [text, image]
-      out: [text]
-      tools: true
-      context: ${context}
+    capabilities: *vision
 
   ornith-1.5-9b:context:
     macros:
@@ -245,11 +213,7 @@ models:
       --no-mmproj-offload
       --spec-ngram-mod-n-max 36
       --cache-ram 8192
-    capabilities:
-      in: [text, image]
-      out: [text]
-      tools: true
-      context: ${context}
+    capabilities: *vision
 
   gemma-4-26b-a4b:
     cmd: |
@@ -263,11 +227,7 @@ models:
       --spec-draft-model c:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/mtp-gemma-4-26B-A4B-it.gguf
       --cpu-moe
       --moe-cache-mib 2800
-    capabilities:
-      in: [text, image]
-      out: [text]
-      tools: true
-      context: ${context}
+    capabilities: *vision
 
   gemma-4-26b-a4b:vision:
     cmd: |
@@ -280,11 +240,7 @@ models:
       --spec-draft-model c:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/mtp-gemma-4-26B-A4B-it.gguf
       --cpu-moe
       --moe-cache-mib 1700
-    capabilities:
-      in: [text, image]
-      out: [text]
-      tools: true
-      context: ${context}
+    capabilities: *vision
 
   gemma-4-26b-a4b:context:
     macros:
@@ -299,11 +255,7 @@ models:
       --spec-draft-model c:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/mtp-gemma-4-26B-A4B-it.gguf
       --cpu-moe
       --moe-cache-mib 1400
-    capabilities:
-      in: [text, image]
-      out: [text]
-      tools: true
-      context: ${context}
+    capabilities: *vision
 
   gemma-4-12b:
     macros:
@@ -318,11 +270,7 @@ models:
       ${spec-gemma12b}
       --spec-draft-model c:/models/unsloth/gemma-4-12B-it-qat-GGUF/mtp-gemma-4-12B-it.gguf
       --cache-ram 8192
-    capabilities:
-      in: [text, image]
-      out: [text]
-      tools: true
-      context: ${context}
+    capabilities: *vision
 
   gemma-4-12b:vision:
     macros:
@@ -336,11 +284,7 @@ models:
       ${spec-gemma12b}
       --spec-draft-model c:/models/unsloth/gemma-4-12B-it-qat-GGUF/mtp-gemma-4-12B-it.gguf
       --cache-ram 8192
-    capabilities:
-      in: [text, image]
-      out: [text]
-      tools: true
-      context: ${context}
+    capabilities: *vision
 
   gemma-4-12b:context:
     macros:
@@ -355,11 +299,7 @@ models:
       --spec-ngram-mod-n-max 36
       --spec-draft-model c:/models/unsloth/gemma-4-12B-it-qat-GGUF/mtp-gemma-4-12B-it.gguf
       --cache-ram 8192
-    capabilities:
-      in: [text, image]
-      out: [text]
-      tools: true
-      context: ${context}
+    capabilities: *vision
 
   lfm2.5-24b-a2b:
     macros:
@@ -371,11 +311,7 @@ models:
       --ctx-size ${context}
       --cpu-moe
       --moe-cache-mib 4400
-    capabilities:
-      in: [text]
-      out: [text]
-      tools: true
-      context: ${context}
+    capabilities: *text
 
   mellum2.1-12b-a2.5b:
     cmd: |
@@ -386,11 +322,7 @@ models:
       ${spec-mellum}
       --n-cpu-moe 7
       --cache-ram 8192
-    capabilities:
-      in: [text]
-      out: [text]
-      tools: true
-      context: ${context}
+    capabilities: *text
 
   flint:
     macros:
@@ -401,10 +333,6 @@ models:
       --model c:/models/unsloth/flint-GGUF/flint-UD-Q4_K_XL.gguf
       --ctx-size ${context}
       --n-cpu-moe 40
-    capabilities:
-      in: [text]
-      out: [text]
-      tools: true
-      context: ${context}
+    capabilities: *text
 
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mostlygeek/llama-swap/refs/tags/v278/docs/config-schema.json
