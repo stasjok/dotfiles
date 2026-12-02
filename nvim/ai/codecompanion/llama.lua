@@ -16,7 +16,7 @@ function transform_from_llamaswap(model)
 
   return model.id,
     {
-      formatted_name = model.id,
+      formatted_name = model.name or model.id,
       meta = model.context_window and { context_window = model.context_window },
       opts = opts,
     }
