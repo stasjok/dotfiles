@@ -1,6 +1,7 @@
 globalTTL: 3600
 unloadTimeout: 15
 healthCheckTimeout: 180
+globalConcurrencyLimit: 1
 
 apiKeys:
   - llama.cpp/api
@@ -11,6 +12,7 @@ macros:
     --load-mode none
     --fit off
     --no-warmup
+    --parallel 1
     --batch-size 2048
     --ubatch-size 2048
     --cache-type-k q8_0
