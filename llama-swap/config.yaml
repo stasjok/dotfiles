@@ -7,10 +7,11 @@ apiKeys:
   - llama.cpp/api
 
 macros:
-  llama-server: c:/Users/Stas/AppData/Local/Programs/llama.cpp/llama.exe serve
+  llama: c:/Users/Stas/AppData/Local/Programs/llama.cpp/llama.exe
   context: 131072
   cache-ram: 2048
-  llama-flags: >
+  llama-serve: >
+    ${llama} serve
     --port ${PORT}
     --load-mode none
     --fit off
@@ -51,8 +52,7 @@ macros:
 models:
   qwen3.6-35b-a3b:
     cmd: |
-      ${llama-server}
-      ${llama-flags}
+      ${llama-serve}
       --model c:/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
       ${chat-qwen-sharp}
       --mmproj c:/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/mmproj-F16.gguf
@@ -68,8 +68,7 @@ models:
 
   qwen3.6-35b-a3b:vision:
     cmd: |
-      ${llama-server}
-      ${llama-flags}
+      ${llama-serve}
       --model c:/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
       ${chat-qwen-sharp}
       --mmproj c:/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/mmproj-F16.gguf
@@ -82,8 +81,7 @@ models:
     macros:
       context: 184320
     cmd: |
-      ${llama-server}
-      ${llama-flags}
+      ${llama-serve}
       --model c:/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
       ${chat-qwen-sharp}
       --mmproj c:/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/mmproj-F16.gguf
@@ -95,8 +93,7 @@ models:
 
   tiel-coder-35b-a3b:
     cmd: |
-      ${llama-server}
-      ${llama-flags}
+      ${llama-serve}
       --model c:/models/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/Tiel-Coder-35B-A3B-MTP-UD-Q4_K_XL.gguf
       --mmproj c:/models/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/mmproj-BF16.gguf
       --no-mmproj-offload
@@ -107,8 +104,7 @@ models:
 
   tiel-coder-35b-a3b:vision:
     cmd: |
-      ${llama-server}
-      ${llama-flags}
+      ${llama-serve}
       --model c:/models/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/Tiel-Coder-35B-A3B-MTP-UD-Q4_K_XL.gguf
       --mmproj c:/models/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/mmproj-BF16.gguf
       ${spec-mtp-ngram}
@@ -120,8 +116,7 @@ models:
     macros:
       context: 194560
     cmd: |
-      ${llama-server}
-      ${llama-flags}
+      ${llama-serve}
       --model c:/models/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/Tiel-Coder-35B-A3B-MTP-UD-Q4_K_XL.gguf
       --mmproj c:/models/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/mmproj-BF16.gguf
       ${spec-mtp-ngram}
@@ -131,8 +126,7 @@ models:
 
   kat-coder-v2.5-dev:
     cmd: |
-      ${llama-server}
-      ${llama-flags}
+      ${llama-serve}
       --model c:/models/gbuzhf/KAT-Coder-V2.5-Dev-MTP-GGUF/Kwaipilot_KAT-Coder-V2.5-Dev-MTP-APEX-I-Quality.gguf
       ${chat-qwen-unsloth}
       ${spec-mtp-ngram}
@@ -148,8 +142,7 @@ models:
     macros:
       context: 184320
     cmd: |
-      ${llama-server}
-      ${llama-flags}
+      ${llama-serve}
       --model c:/models/gbuzhf/KAT-Coder-V2.5-Dev-MTP-GGUF/Kwaipilot_KAT-Coder-V2.5-Dev-MTP-APEX-I-Quality.gguf
       ${chat-qwen-unsloth}
       ${spec-mtp-ngram}
@@ -162,8 +155,7 @@ models:
       context: 107520
       cache-ram: 8192
     cmd: |
-      ${llama-server}
-      ${llama-flags}
+      ${llama-serve}
       --model c:/models/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/Ornith-1.5-9B-MTP-IQ4_XS.gguf
       ${chat-qwen-unsloth}
       --mmproj c:/models/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/mmproj-Ornith-1.5-9B-BF16.gguf
@@ -176,8 +168,7 @@ models:
       context: 76800
       cache-ram: 8192
     cmd: |
-      ${llama-server}
-      ${llama-flags}
+      ${llama-serve}
       --model c:/models/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/Ornith-1.5-9B-MTP-IQ4_XS.gguf
       ${chat-qwen-unsloth}
       --mmproj c:/models/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/mmproj-Ornith-1.5-9B-BF16.gguf
@@ -189,8 +180,7 @@ models:
       context: 163840
       cache-ram: 8192
     cmd: |
-      ${llama-server}
-      ${llama-flags}
+      ${llama-serve}
       --model c:/models/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/Ornith-1.5-9B-MTP-IQ4_XS.gguf
       ${chat-qwen-unsloth}
       --mmproj c:/models/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/mmproj-Ornith-1.5-9B-BF16.gguf
@@ -202,8 +192,7 @@ models:
     macros:
       cache-ram: 4096
     cmd: |
-      ${llama-server}
-      ${llama-flags}
+      ${llama-serve}
       --model c:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf
       --mmproj c:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/mmproj-F16.gguf
       --no-mmproj-offload
@@ -217,8 +206,7 @@ models:
     macros:
       cache-ram: 4096
     cmd: |
-      ${llama-server}
-      ${llama-flags}
+      ${llama-serve}
       --model c:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf
       --mmproj c:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/mmproj-F16.gguf
       ${spec-mtp-ngram}
@@ -232,8 +220,7 @@ models:
       context: 184320
       cache-ram: 4096
     cmd: |
-      ${llama-server}
-      ${llama-flags}
+      ${llama-serve}
       --model c:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf
       --mmproj c:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/mmproj-F16.gguf
       ${spec-mtp-ngram}
@@ -247,8 +234,7 @@ models:
       context: 71680
       cache-ram: 8192
     cmd: |
-      ${llama-server}
-      ${llama-flags}
+      ${llama-serve}
       --model c:/models/unsloth/gemma-4-12B-it-qat-GGUF/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf
       --mmproj c:/models/unsloth/gemma-4-12B-it-qat-GGUF/mmproj-F16.gguf
       --no-mmproj-offload
@@ -261,8 +247,7 @@ models:
       context: 53248
       cache-ram: 8192
     cmd: |
-      ${llama-server}
-      ${llama-flags}
+      ${llama-serve}
       --model c:/models/unsloth/gemma-4-12B-it-qat-GGUF/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf
       --mmproj c:/models/unsloth/gemma-4-12B-it-qat-GGUF/mmproj-F16.gguf
       ${spec-gemma12b}
@@ -274,8 +259,7 @@ models:
       context: 112640
       cache-ram: 8192
     cmd: |
-      ${llama-server}
-      ${llama-flags}
+      ${llama-serve}
       --model c:/models/unsloth/gemma-4-12B-it-qat-GGUF/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf
       --mmproj c:/models/unsloth/gemma-4-12B-it-qat-GGUF/mmproj-F16.gguf
       --no-mmproj-offload
@@ -288,8 +272,7 @@ models:
       context: 204800
       cache-ram: 4096
     cmd: |
-      ${llama-server}
-      ${llama-flags}
+      ${llama-serve}
       --model c:/models/mudler/LFM2.5-24B-A2B-APEX-GGUF/LFM2.5-24B-A2B-APEX-I-Quality.gguf
       --cpu-moe
       --moe-cache-mib 4400
@@ -299,8 +282,7 @@ models:
     macros:
       cache-ram: 8192
     cmd: |
-      ${llama-server}
-      ${llama-flags}
+      ${llama-serve}
       --model c:/models/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF/mtp/Mellum2.1-12B-A2.5B-Thinking-MTP-Q4_K_M.gguf
       ${spec-mellum}
       --n-cpu-moe 7
@@ -311,8 +293,7 @@ models:
       context: 143360
       cache-ram: 4096
     cmd: |
-      ${llama-server}
-      ${llama-flags}
+      ${llama-serve}
       --model c:/models/unsloth/flint-GGUF/flint-UD-Q4_K_XL.gguf
       --n-cpu-moe 40
     capabilities: *text
