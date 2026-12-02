@@ -1,44 +1,29 @@
 local adapter_utils = require("codecompanion.adapters.utils")
 local config = require("codecompanion.config")
 
---- Transform llama.cpp model list entry to CodeCompanion.Adapter.ModelChoice format
----@param model table The model entry from llama.cpp /models endpoint
+--- Transform llama-swap model list entry to CodeCompanion.Adapter.ModelChoice format
+---@param model table The model entry from llama-swap /v1/models endpoint
 ---@return string id, CodeCompanion.Adapter.ModelChoice entry
-function transform_from_llamacpp(model)
-  -- Extract context window from status.args (--ctx-size parameter)
-  local context_window = nil
-  if model.status and model.status.args then
-    for i, arg in ipairs(model.status.args) do
-      if arg == "--ctx-size" and model.status.args[i + 1] then
-        context_window = tonumber(model.status.args[i + 1])
-        break
-      end
-    end
-  end
-
-  -- Detect vision capability from input modalities
-  local has_vision = false
-  if model.architecture and model.architecture.input_modalities then
-    has_vision = vim.tbl_contains(model.architecture.input_modalities, "image")
-  end
+function transform_from_llamaswap(model)
+  local capabilities = model.capabilities or {}
 
   local opts = {
     can_reason = true,
     can_use_tools = true,
     can_form_structured_outputs = true,
-    has_vision = has_vision,
+    has_vision = capabilities.vision or false,
   }
 
   return model.id,
     {
-      formatted_name = string.lower(model.id),
-      meta = context_window and { context_window = context_window } or nil,
+      formatted_name = model.id,
+      meta = model.context_window and { context_window = model.context_window },
       opts = opts,
     }
 end
 
 local models_source = {
-  name = "llamacpp",
+  name = "llamaswap",
   ---@param adapter CodeCompanion.HTTPAdapter
   ---@return string
   url = function(adapter)
@@ -55,12 +40,12 @@ local models_source = {
     end
     return adapter_utils.set_env_vars(adapter, adapter.headers)
   end,
-  transform = transform_from_llamacpp,
+  transform = transform_from_llamaswap,
 }
 
 return require("codecompanion.adapters").extend("openai_legacy", {
-  name = "llama.cpp",
-  formatted_name = "llama.cpp",
+  name = "llama-swap",
+  formatted_name = "llama-swap",
   opts = {
     documents = false,
   },
