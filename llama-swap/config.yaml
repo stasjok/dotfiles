@@ -20,6 +20,7 @@ macros:
     --alias ${MODEL_ID}
     --ctx-size ${context}
     --cache-ram ${cache-ram}
+    --flash-attn on
   batch-size: 2048
   ubatch-size: 2048
   llama-args-batch-sizes: >-
@@ -53,7 +54,7 @@ macros:
     --spec-ngram-mod-n-match 24
     --spec-ngram-mod-n-min 8
     --spec-ngram-mod-n-max ${spec-ngram-mod-n-max}
-    --moe-cache-cpu-share 0.97
+    --moe-cache-cpu-share 0.95
 
   # llama.cpp presets
   n-cpu-moe: 40
@@ -74,6 +75,11 @@ macros:
     --mmproj c:/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/mmproj-F16.gguf
     ${chat-template-qwen-sharp}
     ${n-cpu-moe-cache}
+  llama-serve-qwen4: >-
+    ${llama-serve}
+    --model c:/models/unsloth/Qwen4-35B-A3B-GGUF/UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf
+    --mmproj c:/models/unsloth/Qwen4-35B-A3B-GGUF/mmproj-F16.gguf
+    ${cpu-moe-cache}
   llama-serve-tiel-coder: >-
     ${llama-serve}
     --model c:/models/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/Tiel-Coder-35B-A3B-MTP-UD-Q4_K_XL.gguf
@@ -142,6 +148,20 @@ models:
       moe-cache-mib: 1300
     cmd: >-
       ${llama-serve-qwen36}
+      --no-mmproj-offload
+    capabilities: *vision
+
+  qwen4-35b-a3b:
+    name: Qwen4-35B-A3B
+    macros:
+      batch-size: 1024
+      ubatch-size: 1024
+      cache-type-v: q5_1
+      spec-draft-p-min: 0
+      spec-draft-n-ubatch: 256
+      moe-cache-mib: 3600
+    cmd: >-
+      ${llama-serve-qwen4}
       --no-mmproj-offload
     capabilities: *vision
 
