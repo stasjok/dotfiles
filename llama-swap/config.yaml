@@ -332,27 +332,4 @@ models:
       --moe-cache-mib 4400
     capabilities: *text
 
-  mellum2.1-12b-a2.5b:
-    name: Mellum2.1-12B-A2.5B
-    macros:
-      spec-draft-n-max: 1
-      spec-ngram-mod-n-max: 36
-      cache-ram: 8192
-    cmd: >-
-      ${llama-serve}
-      --model c:/models/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF/mtp/Mellum2.1-12B-A2.5B-Thinking-MTP-Q4_K_M.gguf
-      --n-cpu-moe 7
-    capabilities: *text
-
-  flint:
-    macros:
-      context: 143360
-      spec-type: ngram-mod
-      cache-ram: 4096
-    cmd: >-
-      ${llama-serve}
-      --model c:/models/unsloth/flint-GGUF/flint-UD-Q4_K_XL.gguf
-      --n-cpu-moe 40
-    capabilities: *text
-
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mostlygeek/llama-swap/refs/tags/v278/docs/config-schema.json
