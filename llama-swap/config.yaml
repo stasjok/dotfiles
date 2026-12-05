@@ -45,6 +45,7 @@ macros:
     --spec-draft-p-min ${spec-draft-p-min}
     --spec-draft-n-ubatch ${spec-draft-n-ubatch}
   spec-ngram-mod-n-max: 16
+  moe-cache-cpu-share: 0.95
   llama-serve: >-
     ${llama} serve
     ${llama-args-base}
@@ -54,7 +55,7 @@ macros:
     --spec-ngram-mod-n-match 24
     --spec-ngram-mod-n-min 8
     --spec-ngram-mod-n-max ${spec-ngram-mod-n-max}
-    --moe-cache-cpu-share 0.95
+    --moe-cache-cpu-share ${moe-cache-cpu-share}
 
   # llama.cpp presets
   n-cpu-moe: 40
@@ -160,6 +161,38 @@ models:
       spec-draft-p-min: 0
       spec-draft-n-ubatch: 256
       moe-cache-mib: 3600
+      moe-cache-cpu-share: 0
+    cmd: >-
+      ${llama-serve-qwen4}
+      --no-mmproj-offload
+    capabilities: *vision
+
+  qwen4-35b-a3b:vision:
+    name: Qwen4-35B-A3B (vision)
+    macros:
+      context: 116736
+      batch-size: 1024
+      ubatch-size: 1024
+      cache-type-v: q5_1
+      spec-draft-p-min: 0
+      spec-draft-n-ubatch: 256
+      moe-cache-mib: 3000
+      moe-cache-cpu-share: 0
+    cmd: >-
+      ${llama-serve-qwen4}
+    capabilities: *vision
+
+  qwen4-35b-a3b:context:
+    name: Qwen4-35B-A3B (context)
+    macros:
+      context: 174080
+      batch-size: 1024
+      ubatch-size: 1024
+      cache-type-v: q5_1
+      spec-draft-p-min: 0
+      spec-draft-n-ubatch: 256
+      moe-cache-mib: 2600
+      moe-cache-cpu-share: 0
     cmd: >-
       ${llama-serve-qwen4}
       --no-mmproj-offload
