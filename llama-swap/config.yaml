@@ -257,7 +257,7 @@ models:
     capabilities: *vision
 
   ternary-bonsai-2.5-27b:vision:
-    name: Ternary-Bonsai-2.5-27B
+    name: Ternary-Bonsai-2.5-27B (vision)
     macros:
       llama: c:/Users/Stas/AppData/Local/Programs/llama-prism/llama.exe
       context: 72704
@@ -268,7 +268,7 @@ models:
     capabilities: *vision
 
   ternary-bonsai-2.5-27b:context:
-    name: Ternary-Bonsai-2.5-27B
+    name: Ternary-Bonsai-2.5-27B (context)
     macros:
       llama: c:/Users/Stas/AppData/Local/Programs/llama-prism/llama.exe
       context: 134144
