@@ -58,39 +58,18 @@ macros:
     --moe-cache-cpu-share ${moe-cache-cpu-share}
 
   # llama.cpp presets
-  n-cpu-moe: 40
   moe-cache-mib: 2048
-  n-cpu-moe-cache: >-
-    --n-cpu-moe ${n-cpu-moe}
-    --moe-cache-mib ${moe-cache-mib}
   cpu-moe-cache: >-
     --cpu-moe
     --moe-cache-mib ${moe-cache-mib}
-  chat-template-qwen-sharp: --chat-template-file c:/Users/Stas/AppData/Roaming/llama-swap/qwen_sharp_chat_template.jinja
   chat-template-qwen-unsloth: --chat-template-file c:/Users/Stas/AppData/Roaming/llama-swap/qwen3.6_unsloth.jinja
 
   # llama.cpp models
-  llama-serve-qwen36: >-
-    ${llama-serve}
-    --model c:/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
-    --mmproj c:/models/unsloth/Qwen3.6-35B-A3B-MTP-GGUF/mmproj-F16.gguf
-    ${chat-template-qwen-sharp}
-    ${n-cpu-moe-cache}
   llama-serve-qwen4: >-
     ${llama-serve}
     --model c:/models/unsloth/Qwen4-35B-A3B-GGUF/UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf
     --mmproj c:/models/unsloth/Qwen4-35B-A3B-GGUF/mmproj-F16.gguf
     ${cpu-moe-cache}
-  llama-serve-tiel-coder: >-
-    ${llama-serve}
-    --model c:/models/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/Tiel-Coder-35B-A3B-MTP-UD-Q4_K_XL.gguf
-    --mmproj c:/models/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/mmproj-BF16.gguf
-    ${n-cpu-moe-cache}
-  llama-serve-kat-coder: >-
-    ${llama-serve}
-    --model c:/models/gbuzhf/KAT-Coder-V2.5-Dev-MTP-GGUF/Kwaipilot_KAT-Coder-V2.5-Dev-MTP-APEX-I-Quality.gguf
-    ${chat-template-qwen-unsloth}
-    ${n-cpu-moe-cache}
   llama-serve-ornith-9b: >-
     ${llama-serve}
     --model c:/models/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/Ornith-1.5-9B-MTP-IQ4_XS.gguf
@@ -123,36 +102,6 @@ macros:
     --spec-draft-type-v q4_0
 
 models:
-  qwen3.6-35b-a3b:
-    name: Qwen3.6-35B-A3B
-    macros:
-      moe-cache-mib: 2500
-    cmd: >-
-      ${llama-serve-qwen36}
-      --no-mmproj-offload
-    capabilities: &vision
-      in: [text, image]
-      out: [text]
-      tools: true
-      context: ${context}
-
-  qwen3.6-35b-a3b:vision:
-    name: Qwen3.6-35B-A3B (vision)
-    macros:
-      moe-cache-mib: 1600
-    cmd: ${llama-serve-qwen36}
-    capabilities: *vision
-
-  qwen3.6-35b-a3b:context:
-    name: Qwen3.6-35B-A3B (context)
-    macros:
-      context: 184320
-      moe-cache-mib: 1300
-    cmd: >-
-      ${llama-serve-qwen36}
-      --no-mmproj-offload
-    capabilities: *vision
-
   qwen4-35b-a3b:
     name: Qwen4-35B-A3B
     macros:
@@ -166,7 +115,11 @@ models:
     cmd: >-
       ${llama-serve-qwen4}
       --no-mmproj-offload
-    capabilities: *vision
+    capabilities: &vision
+      in: [text, image]
+      out: [text]
+      tools: true
+      context: ${context}
 
   qwen4-35b-a3b:vision:
     name: Qwen4-35B-A3B (vision)
@@ -198,51 +151,6 @@ models:
       ${llama-serve-qwen4}
       --no-mmproj-offload
     capabilities: *vision
-
-  tiel-coder-35b-a3b:
-    name: Tiel-Coder-35B-A3B
-    macros:
-      moe-cache-mib: 2600
-    cmd: >-
-      ${llama-serve-tiel-coder}
-      --no-mmproj-offload
-    capabilities: *vision
-
-  tiel-coder-35b-a3b:vision:
-    name: Tiel-Coder-35B-A3B (vision)
-    macros:
-      moe-cache-mib: 1800
-    cmd: ${llama-serve-tiel-coder}
-    capabilities: *vision
-
-  tiel-coder-35b-a3b:context:
-    name: Tiel-Coder-35B-A3B (context)
-    macros:
-      context: 194560
-      moe-cache-mib: 1300
-    cmd: >-
-      ${llama-serve-tiel-coder}
-      --no-mmproj-offload
-    capabilities: *vision
-
-  kat-coder-v2.5-dev:
-    name: KAT-Coder-V2.5-Dev
-    macros:
-      moe-cache-mib: 2500
-    cmd: ${llama-serve-kat-coder}
-    capabilities: &text
-      in: [text]
-      out: [text]
-      tools: true
-      context: ${context}
-
-  kat-coder-v2.5-dev:context:
-    name: KAT-Coder-V2.5-Dev (context)
-    macros:
-      context: 184320
-      moe-cache-mib: 1300
-    cmd: ${llama-serve-kat-coder}
-    capabilities: *text
 
   ornith-1.5-9b:
     name: Ornith-1.5-9B
@@ -372,18 +280,5 @@ models:
       ${llama-serve-gemma-12b}
       --no-mmproj-offload
     capabilities: *vision
-
-  lfm2.5-24b-a2b:
-    name: LFM2.5-24B-A2B
-    macros:
-      context: 204800
-      spec-type: ngram-mod
-      cache-ram: 4096
-    cmd: >-
-      ${llama-serve}
-      --model c:/models/mudler/LFM2.5-24B-A2B-APEX-GGUF/LFM2.5-24B-A2B-APEX-I-Quality.gguf
-      --cpu-moe
-      --moe-cache-mib 4400
-    capabilities: *text
 
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mostlygeek/llama-swap/refs/tags/v278/docs/config-schema.json
