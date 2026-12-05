@@ -112,6 +112,7 @@ macros:
     ${llama-args-base}
     --model c:/models/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf
     --mmproj c:/models/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/Ternary-Bonsai-2.5-27B-mmproj-Q8_0.gguf
+    --chat-template-file c:/Users/Stas/AppData/Roaming/llama-swap/qwen3.8_unsloth.jinja
     --batch-size 512
     --ubatch-size 512
     --cache-type-k q5_1
