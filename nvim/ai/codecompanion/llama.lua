@@ -146,5 +146,11 @@ return require("codecompanion.adapters").extend("openai_legacy", {
         return { "default", "minimal", "low", "medium", "high", "xhigh", "max", "none" }
       end,
     },
+    -- Default sampling parameters are configured per-model in llama-swap,
+    -- so don't send them
+    temperature = { default = function() end },
+    top_p = { default = function() end },
+    presence_penalty = { default = function() end },
+    frequency_penalty = { default = function() end },
   },
 })
