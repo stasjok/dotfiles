@@ -165,6 +165,39 @@ models:
     capabilities: *vision
     metadata: *qwen4-meta
 
+  inkling-2-mini:
+    name: Inkling-2-Mini
+    macros:
+      context: 102400
+      batch-size: 1024
+      ubatch-size: 1024
+      cache-type-k: q5_1
+      cache-type-v: q5_1
+    cmd: >-
+      ${llama} serve
+      ${llama-args-base}
+      --model c:/models/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf
+      --mmproj c:/models/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF/mmproj-Inkling-2-Mini-BF16.gguf
+      ${llama-args-batch-sizes}
+      ${llama-args-cache-types}
+      --override-tensor blk\.([0-5]|1[89]|2[0-3])\.ffn_.*_exps=CPU
+      -lv 4
+    filters:
+      setParams:
+        temperature?: 1.0
+        top_p?: 1.0
+        top_k?: 0
+        min_p?: 0.0
+    capabilities: &vision
+      in: [text, image]
+      out: [text]
+      tools: true
+      context: ${context}
+    metadata:
+      reasoning:
+        supported_efforts: [xhigh, high, medium, low, minimal, none]
+        default_effort: medium
+
   ornith-1.5-9b:
     name: Ornith-1.5-9B
     macros:
