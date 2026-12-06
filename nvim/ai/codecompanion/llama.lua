@@ -133,6 +133,7 @@ return require("codecompanion.adapters").extend("openai_legacy", {
       end,
     },
     reasoning_effort = {
+      enabled = true,
       default = function(self)
         local opts = model_opts(self)
         return (opts and opts.reasoning and opts.reasoning.default) or "default"

@@ -86,7 +86,7 @@ in
               opts.proxy = "";
               env.api_key = mkRaw ''get_api_key("llama.cpp", "LLAMACPP_API_KEY")'';
               env.url = "http://127.0.0.1:18081";
-              schema.model.default = "qwen3.6-35b-a3b";
+              schema.model.default = "qwen4-35b-a3b";
             };
           };
           llama = "llama";
