@@ -6,6 +6,7 @@ local config = require("codecompanion.config")
 ---@return string id, CodeCompanion.Adapter.ModelChoice entry
 function transform_from_llamaswap(model)
   local capabilities = model.capabilities or {}
+  local reasoning = vim.tbl_get(model, "meta", "llamaswap", "reasoning")
 
   local opts = {
     can_reason = true,
@@ -13,6 +14,14 @@ function transform_from_llamaswap(model)
     can_form_structured_outputs = true,
     has_vision = capabilities.vision or false,
   }
+
+  -- Shape matches what the openrouter handler expects: { default, supported }
+  if reasoning and reasoning.supported_efforts then
+    opts.reasoning = {
+      default = reasoning.default_effort,
+      supported = reasoning.supported_efforts,
+    }
+  end
 
   return model.id,
     {
@@ -43,6 +52,15 @@ local models_source = {
   transform = transform_from_llamaswap,
 }
 
+---Resolve the selected model's options ({ reasoning = {...}, has_vision, ... })
+---@param self CodeCompanion.HTTPAdapter
+---@param opts? { async?: boolean }
+---@return table|nil
+local function model_opts(self, opts)
+  local entry = adapter_utils.model_choice(self, opts)
+  return entry and entry.opts
+end
+
 return require("codecompanion.adapters").extend("openai_legacy", {
   name = "llama-swap",
   formatted_name = "llama-swap",
@@ -64,6 +82,19 @@ return require("codecompanion.adapters").extend("openai_legacy", {
       if self.opts and self.opts.stream then
         self.parameters.stream_options = { include_usage = true }
       end
+
+      -- Only send a reasoning effort the selected model supports
+      local opts = model_opts(self, { async = false })
+      local reasoning = opts and opts.reasoning
+      if
+        self.parameters.reasoning_effort
+        and reasoning
+        and reasoning.supported
+        and not vim.tbl_contains(reasoning.supported, self.parameters.reasoning_effort)
+      then
+        self.parameters.reasoning_effort = reasoning.default or reasoning.supported[1]
+      end
+
       return require("codecompanion.adapters.http.openrouter").handlers.setup(self)
     end,
     ---@param self CodeCompanion.HTTPAdapter
@@ -102,16 +133,17 @@ return require("codecompanion.adapters").extend("openai_legacy", {
       end,
     },
     reasoning_effort = {
-      default = "default",
-      choices = {
-        "default",
-        "minimal",
-        "low",
-        "medium",
-        "high",
-        "xhigh",
-        "max",
-      },
+      default = function(self)
+        local opts = model_opts(self)
+        return (opts and opts.reasoning and opts.reasoning.default) or "default"
+      end,
+      choices = function(self)
+        local opts = model_opts(self)
+        if opts and opts.reasoning and opts.reasoning.supported then
+          return opts.reasoning.supported
+        end
+        return { "default", "minimal", "low", "medium", "high", "xhigh", "max", "none" }
+      end,
     },
   },
 })
