@@ -120,6 +120,10 @@ models:
       out: [text]
       tools: true
       context: ${context}
+    metadata: &qwen4-meta
+      reasoning:
+        supported_efforts: [xhigh, high, low, none]
+        default_effort: high
 
   qwen4-35b-a3b:vision:
     name: Qwen4-35B-A3B (vision)
@@ -135,6 +139,7 @@ models:
     cmd: >-
       ${llama-serve-qwen4}
     capabilities: *vision
+    metadata: *qwen4-meta
 
   qwen4-35b-a3b:context:
     name: Qwen4-35B-A3B (context)
@@ -151,6 +156,7 @@ models:
       ${llama-serve-qwen4}
       --no-mmproj-offload
     capabilities: *vision
+    metadata: *qwen4-meta
 
   ornith-1.5-9b:
     name: Ornith-1.5-9B
@@ -163,6 +169,10 @@ models:
       ${llama-serve-ornith-9b}
       --no-mmproj-offload
     capabilities: *vision
+    metadata: &ornith-meta
+      reasoning:
+        supported_efforts: [default, none]
+        default_effort: default
 
   ornith-1.5-9b:vision:
     name: Ornith-1.5-9B (vision)
@@ -173,6 +183,7 @@ models:
       cache-ram: 8192
     cmd: ${llama-serve-ornith-9b}
     capabilities: *vision
+    metadata: *ornith-meta
 
   ornith-1.5-9b:context:
     name: Ornith-1.5-9B (context)
@@ -185,6 +196,7 @@ models:
       ${llama-serve-ornith-9b}
       --no-mmproj-offload
     capabilities: *vision
+    metadata: *ornith-meta
 
   ternary-bonsai-2.5-27b:
     name: Ternary-Bonsai-2.5-27B
@@ -197,6 +209,10 @@ models:
       --spec-type draft-mtp
       --no-mmproj-offload
     capabilities: *vision
+    metadata: &bonsai-meta
+      reasoning:
+        supported_efforts: [xhigh, medium, low, none]
+        default_effort: medium
 
   ternary-bonsai-2.5-27b:vision:
     name: Ternary-Bonsai-2.5-27B (vision)
@@ -208,6 +224,7 @@ models:
       ${llama-serve-bonsai-25}
       --spec-type draft-mtp
     capabilities: *vision
+    metadata: *bonsai-meta
 
   ternary-bonsai-2.5-27b:context:
     name: Ternary-Bonsai-2.5-27B (context)
@@ -219,6 +236,7 @@ models:
       ${llama-serve-bonsai-25}
       --no-mmproj-offload
     capabilities: *vision
+    metadata: *bonsai-meta
 
   gemma-4-26b-a4b:
     name: Gemma-4-26B-A4B
@@ -229,6 +247,10 @@ models:
       ${llama-serve-gemma-26b}
       --no-mmproj-offload
     capabilities: *vision
+    metadata: &gemma-meta
+      reasoning:
+        supported_efforts: [default, none]
+        default_effort: default
 
   gemma-4-26b-a4b:vision:
     name: Gemma-4-26B-A4B (vision)
@@ -237,6 +259,7 @@ models:
       cache-ram: 4096
     cmd: ${llama-serve-gemma-26b}
     capabilities: *vision
+    metadata: *gemma-meta
 
   gemma-4-26b-a4b:context:
     name: Gemma-4-26B-A4B (context)
@@ -246,6 +269,7 @@ models:
       cache-ram: 4096
     cmd: ${llama-serve-gemma-26b}
     capabilities: *vision
+    metadata: *gemma-meta
 
   gemma-4-12b:
     name: Gemma-4-12B
@@ -258,6 +282,7 @@ models:
       ${llama-serve-gemma-12b}
       --no-mmproj-offload
     capabilities: *vision
+    metadata: *gemma-meta
 
   gemma-4-12b:vision:
     name: Gemma-4-12B (vision)
@@ -268,6 +293,7 @@ models:
       cache-ram: 8192
     cmd: ${llama-serve-gemma-12b}
     capabilities: *vision
+    metadata: *gemma-meta
 
   gemma-4-12b:context:
     name: Gemma-4-12B (context)
@@ -280,5 +306,6 @@ models:
       ${llama-serve-gemma-12b}
       --no-mmproj-offload
     capabilities: *vision
+    metadata: *gemma-meta
 
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mostlygeek/llama-swap/refs/tags/v278/docs/config-schema.json
