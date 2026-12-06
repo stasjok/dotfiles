@@ -71,10 +71,23 @@ macros:
     --mmproj c:/models/unsloth/Qwen4-35B-A3B-GGUF/mmproj-F16.gguf
     ${cpu-moe-cache}
   llama-serve-ornith-9b: >-
-    ${llama-serve}
+    ${llama} serve
+    ${llama-args-base}
     --model c:/models/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/Ornith-1.5-9B-MTP-IQ4_XS.gguf
     --mmproj c:/models/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/mmproj-Ornith-1.5-9B-BF16.gguf
     ${chat-template-qwen-unsloth}
+    ${llama-args-cache-types}
+    --batch-size 512
+    --ubatch-size 512
+    --spec-type draft-dflash,ngram-mod
+    --spec-draft-model c:/models/aminya/Ornith-1.5-9B-DFlash-GGUF/Ornith-1.5-9B-DFlash-IQ4_XS.gguf
+    --spec-draft-n-max 3
+    --spec-draft-type-k q8_0
+    --spec-draft-type-v q8_0
+    --spec-draft-n-ubatch 96
+    --spec-ngram-mod-n-match 24
+    --spec-ngram-mod-n-min 8
+    --spec-ngram-mod-n-max 36
   llama-serve-gemma-26b: >-
     ${llama-serve}
     --model c:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf
@@ -201,9 +214,7 @@ models:
   ornith-1.5-9b:
     name: Ornith-1.5-9B
     macros:
-      context: 107520
-      spec-draft-n-max: 3
-      spec-ngram-mod-n-max: 36
+      context: 138240
       cache-ram: 8192
     cmd: >-
       ${llama-serve-ornith-9b}
@@ -222,9 +233,7 @@ models:
   ornith-1.5-9b:vision:
     name: Ornith-1.5-9B (vision)
     macros:
-      context: 76800
-      spec-draft-n-max: 3
-      spec-ngram-mod-n-max: 36
+      context: 104448
       cache-ram: 8192
     cmd: ${llama-serve-ornith-9b}
     filters: *ornith-sampling
@@ -234,13 +243,13 @@ models:
   ornith-1.5-9b:context:
     name: Ornith-1.5-9B (context)
     macros:
-      context: 163840
-      spec-type: ngram-mod
-      spec-ngram-mod-n-max: 36
+      context: 210944
       cache-ram: 8192
     cmd: >
       ${llama-serve-ornith-9b}
       --no-mmproj-offload
+      --spec-type ngram-mod
+      --spec-draft-model ""
     filters: *ornith-sampling
     capabilities: *vision
     metadata: *ornith-meta
