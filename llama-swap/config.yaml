@@ -115,6 +115,11 @@ models:
     cmd: >-
       ${llama-serve-qwen4}
       --no-mmproj-offload
+    filters: &qwen-sampling
+      setParams:
+        temperature?: 1.0
+        top_k?: 20
+        min_p?: 0.0
     capabilities: &vision
       in: [text, image]
       out: [text]
@@ -138,6 +143,7 @@ models:
       moe-cache-cpu-share: 0
     cmd: >-
       ${llama-serve-qwen4}
+    filters: *qwen-sampling
     capabilities: *vision
     metadata: *qwen4-meta
 
@@ -155,6 +161,7 @@ models:
     cmd: >-
       ${llama-serve-qwen4}
       --no-mmproj-offload
+    filters: *qwen-sampling
     capabilities: *vision
     metadata: *qwen4-meta
 
@@ -168,6 +175,11 @@ models:
     cmd: >-
       ${llama-serve-ornith-9b}
       --no-mmproj-offload
+    filters: &ornith-sampling
+      setParams:
+        temperature?: 0.6
+        top_k?: 20
+        min_p?: 0.0
     capabilities: *vision
     metadata: &ornith-meta
       reasoning:
@@ -182,6 +194,7 @@ models:
       spec-ngram-mod-n-max: 36
       cache-ram: 8192
     cmd: ${llama-serve-ornith-9b}
+    filters: *ornith-sampling
     capabilities: *vision
     metadata: *ornith-meta
 
@@ -195,6 +208,7 @@ models:
     cmd: >
       ${llama-serve-ornith-9b}
       --no-mmproj-offload
+    filters: *ornith-sampling
     capabilities: *vision
     metadata: *ornith-meta
 
@@ -208,6 +222,7 @@ models:
       ${llama-serve-bonsai-25}
       --spec-type draft-mtp
       --no-mmproj-offload
+    filters: *qwen-sampling
     capabilities: *vision
     metadata: &bonsai-meta
       reasoning:
@@ -223,6 +238,7 @@ models:
     cmd: >-
       ${llama-serve-bonsai-25}
       --spec-type draft-mtp
+    filters: *qwen-sampling
     capabilities: *vision
     metadata: *bonsai-meta
 
@@ -235,6 +251,7 @@ models:
     cmd: >-
       ${llama-serve-bonsai-25}
       --no-mmproj-offload
+    filters: *qwen-sampling
     capabilities: *vision
     metadata: *bonsai-meta
 
@@ -246,6 +263,10 @@ models:
     cmd: >-
       ${llama-serve-gemma-26b}
       --no-mmproj-offload
+    filters: &gemma-sampling
+      setParams:
+        temperature?: 1.0
+        top_k?: 64
     capabilities: *vision
     metadata: &gemma-meta
       reasoning:
@@ -258,6 +279,7 @@ models:
       moe-cache-mib: 1700
       cache-ram: 4096
     cmd: ${llama-serve-gemma-26b}
+    filters: *gemma-sampling
     capabilities: *vision
     metadata: *gemma-meta
 
@@ -268,6 +290,7 @@ models:
       moe-cache-mib: 1400
       cache-ram: 4096
     cmd: ${llama-serve-gemma-26b}
+    filters: *gemma-sampling
     capabilities: *vision
     metadata: *gemma-meta
 
@@ -281,6 +304,7 @@ models:
     cmd: >-
       ${llama-serve-gemma-12b}
       --no-mmproj-offload
+    filters: *gemma-sampling
     capabilities: *vision
     metadata: *gemma-meta
 
@@ -292,6 +316,7 @@ models:
       spec-ngram-mod-n-max: 36
       cache-ram: 8192
     cmd: ${llama-serve-gemma-12b}
+    filters: *gemma-sampling
     capabilities: *vision
     metadata: *gemma-meta
 
@@ -305,6 +330,7 @@ models:
     cmd: >
       ${llama-serve-gemma-12b}
       --no-mmproj-offload
+    filters: *gemma-sampling
     capabilities: *vision
     metadata: *gemma-meta
 
