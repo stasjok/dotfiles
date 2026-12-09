@@ -65,11 +65,6 @@ macros:
   chat-template-qwen-unsloth: --chat-template-file c:/Users/Stas/AppData/Roaming/llama-swap/qwen3.6_unsloth.jinja
 
   # llama.cpp models
-  llama-serve-qwen4: >-
-    ${llama-serve}
-    --model c:/models/unsloth/Qwen4-35B-A3B-GGUF/UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf
-    --mmproj c:/models/unsloth/Qwen4-35B-A3B-GGUF/mmproj-F16.gguf
-    ${cpu-moe-cache}
   llama-serve-ornith-9b: >-
     ${llama} serve
     ${llama-args-base}
@@ -114,69 +109,31 @@ macros:
     --spec-draft-type-k q5_0
     --spec-draft-type-v q4_0
 
+  # Strata
+  strata: "c:/Users/Stas/AppData/Local/Programs/Strata/control"
+  strata-serve: >-
+    ${strata}/python/python.exe ${strata}/strata.py serve
+    --engine strata
+    --port ${PORT}
+
 models:
   qwen4-35b-a3b:
     name: Qwen4-35B-A3B
     macros:
-      batch-size: 1024
-      ubatch-size: 1024
-      cache-type-v: q5_1
-      spec-draft-p-min: 0
-      spec-draft-n-ubatch: 256
-      moe-cache-mib: 3600
-      moe-cache-cpu-share: 0
+      context: 262144
     cmd: >-
-      ${llama-serve-qwen4}
-      --no-mmproj-offload
-    filters: &qwen-sampling
-      setParams:
-        temperature?: 1.0
-        top_k?: 20
-        min_p?: 0.0
+      ${strata-serve}
+      --config c:/Users/Stas/AppData/Roaming/llama-swap/strata_qwen4.json
+    checkEndpoint: /health
     capabilities: &vision
       in: [text, image]
       out: [text]
       tools: true
       context: ${context}
-    metadata: &qwen4-meta
+    metadata:
       reasoning:
         supported_efforts: [xhigh, high, low, none]
         default_effort: high
-
-  qwen4-35b-a3b:vision:
-    name: Qwen4-35B-A3B (vision)
-    macros:
-      context: 116736
-      batch-size: 1024
-      ubatch-size: 1024
-      cache-type-v: q5_1
-      spec-draft-p-min: 0
-      spec-draft-n-ubatch: 256
-      moe-cache-mib: 3000
-      moe-cache-cpu-share: 0
-    cmd: >-
-      ${llama-serve-qwen4}
-    filters: *qwen-sampling
-    capabilities: *vision
-    metadata: *qwen4-meta
-
-  qwen4-35b-a3b:context:
-    name: Qwen4-35B-A3B (context)
-    macros:
-      context: 174080
-      batch-size: 1024
-      ubatch-size: 1024
-      cache-type-v: q5_1
-      spec-draft-p-min: 0
-      spec-draft-n-ubatch: 256
-      moe-cache-mib: 2600
-      moe-cache-cpu-share: 0
-    cmd: >-
-      ${llama-serve-qwen4}
-      --no-mmproj-offload
-    filters: *qwen-sampling
-    capabilities: *vision
-    metadata: *qwen4-meta
 
   inkling-2-mini:
     name: Inkling-2-Mini
@@ -201,11 +158,7 @@ models:
         top_p?: 1.0
         top_k?: 0
         min_p?: 0.0
-    capabilities: &vision
-      in: [text, image]
-      out: [text]
-      tools: true
-      context: ${context}
+    capabilities: *vision
     metadata:
       reasoning:
         supported_efforts: [xhigh, high, medium, low, minimal, none]
@@ -264,7 +217,11 @@ models:
       ${llama-serve-bonsai-25}
       --spec-type draft-mtp
       --no-mmproj-offload
-    filters: *qwen-sampling
+    filters: &bonsai-sampling
+      setParams:
+        temperature?: 1.0
+        top_k?: 20
+        min_p?: 0.0
     capabilities: *vision
     metadata: &bonsai-meta
       reasoning:
@@ -280,7 +237,7 @@ models:
     cmd: >-
       ${llama-serve-bonsai-25}
       --spec-type draft-mtp
-    filters: *qwen-sampling
+    filters: *bonsai-sampling
     capabilities: *vision
     metadata: *bonsai-meta
 
@@ -293,7 +250,7 @@ models:
     cmd: >-
       ${llama-serve-bonsai-25}
       --no-mmproj-offload
-    filters: *qwen-sampling
+    filters: *bonsai-sampling
     capabilities: *vision
     metadata: *bonsai-meta
 
