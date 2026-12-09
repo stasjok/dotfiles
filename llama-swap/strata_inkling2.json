@@ -1,0 +1,22 @@
+{
+  "exe": "component:strata-inkling",
+  "cwd": "C:\\Users\\Stas\\AppData\\Local\\Programs\\Strata\\control",
+  "log": "c:\\Users\\Stas\\AppData\\Local\\Strata\\logs\\strata-inkling2.log",
+  "arch": "inkling2_loop",
+  "model_name": "inkling-2-mini",
+  "tokenizer": "C:\\models\\Strata\\packs\\inkling-2-mini-gsq-rco-iq3_s\\tokenizer",
+  "parallel": 1,
+  "args": [
+    "--native",
+    "C:\\models\\Strata\\models\\inkling-2-mini\\Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf",
+    "--vision",
+    "C:\\models\\Strata\\models\\inkling-2-mini\\Inkling-2-Mini-Vision-v2.strata",
+    "--vram-reserve-mib",
+    "540",
+    "--max-context",
+    "131072",
+    "--vision-reader",
+    "cpu"
+  ],
+  "drafting": "dflash2"
+}
