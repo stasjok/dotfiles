@@ -1,9 +1,9 @@
 {
   "exe": "component:strata-q4-lite",
   "cwd": "C:\\Users\\Stas\\AppData\\Local\\Programs\\Strata\\control",
-  "log": "c:\\Users\\Stas\\AppData\\Local\\Strata\\logs\\strata-qwen4.log",
+  "log": "C:\\Users\\Stas\\AppData\\Local\\Strata\\logs\\strata-qwen4.log",
   "arch": "qwen4exp_q4_lite",
-  "tokenizer": "C:\\models\\Strata\\packs\\qwen4-35b-a3b-ud-iq4_xs\\tokenizer",
+  "tokenizer": "E:\\models\\Strata\\packs\\qwen4-35b-a3b-ud-iq4_xs\\tokenizer",
   "env": {
     "STRATA_RESIDENT_HEADROOM_GIB": "0",
     "STRATA_RAM_KEEP_GIB": "0",
@@ -17,15 +17,15 @@
   },
   "args": [
     "--pack",
-    "C:\\models\\Strata\\packs\\qwen4-35b-a3b-ud-iq4_xs",
+    "E:\\models\\Strata\\packs\\qwen4-35b-a3b-ud-iq4_xs",
     "--native",
-    "C:\\models\\Strata\\models\\qwen4-35b-a3b\\trunk40-UD-IQ4_XS.gguf",
+    "E:\\models\\Strata\\models\\qwen4-35b-a3b\\trunk40-UD-IQ4_XS.gguf",
     "--native-dense-gguf",
-    "C:\\models\\Strata\\models\\qwen4-35b-a3b\\trunk40-UD-IQ4_XS.gguf",
+    "E:\\models\\Strata\\models\\qwen4-35b-a3b\\trunk40-UD-IQ4_XS.gguf",
     "--ple-gguf",
-    "C:\\models\\Strata\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+    "E:\\models\\Strata\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
     "--expert-profile",
-    "C:\\models\\Strata\\models\\qwen4-35b-a3b\\expert-profile-40x256.bin",
+    "E:\\models\\Strata\\models\\qwen4-35b-a3b\\expert-profile-40x256.bin",
     "--vram-reserve-mib",
     "540",
     "--expert-cache",
@@ -54,13 +54,13 @@
     "--conversation-spill-persist"
   ],
   "qwen4_mtp_mode": "on",
-  "qwen4_mtp": "C:\\models\\Strata\\models\\qwen4-35b-a3b\\mtp-rt",
+  "qwen4_mtp": "E:\\models\\Strata\\models\\qwen4-35b-a3b\\mtp-rt",
   "qwen4_mtp_spec": 3,
   "vram_elastic": true,
   "vision": {
     "exe": "C:\\Users\\Stas\\AppData\\Local\\Strata\\components\\shapes\\q4_lite\\engine\\0.1.77-windows-x86_64-cuda-cuda12\\strata-vision.exe",
-    "mmproj": "C:\\models\\Strata\\models\\qwen4-35b-a3b\\mmproj-BF16.gguf",
-    "model": "C:\\models\\Strata\\models\\qwen4-35b-a3b\\trunk40-UD-IQ4_XS.gguf",
+    "mmproj": "E:\\models\\Strata\\models\\qwen4-35b-a3b\\mmproj-BF16.gguf",
+    "model": "E:\\models\\Strata\\models\\qwen4-35b-a3b\\trunk40-UD-IQ4_XS.gguf",
     "gpu": true,
     "elastic": true
   }

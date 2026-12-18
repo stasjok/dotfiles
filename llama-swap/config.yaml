@@ -68,14 +68,14 @@ macros:
   llama-serve-ornith-9b: >-
     ${llama} serve
     ${llama-args-base}
-    --model c:/models/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/Ornith-1.5-9B-MTP-IQ4_XS.gguf
-    --mmproj c:/models/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/mmproj-Ornith-1.5-9B-BF16.gguf
+    --model e:/models/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/Ornith-1.5-9B-MTP-IQ4_XS.gguf
+    --mmproj e:/models/protoLabsAI/Ornith-1.5-9B-MTP-GGUF/mmproj-Ornith-1.5-9B-BF16.gguf
     ${chat-template-qwen-unsloth}
     ${llama-args-cache-types}
     --batch-size 512
     --ubatch-size 512
     --spec-type draft-dflash,ngram-mod
-    --spec-draft-model c:/models/aminya/Ornith-1.5-9B-DFlash-GGUF/Ornith-1.5-9B-DFlash-IQ4_XS.gguf
+    --spec-draft-model e:/models/aminya/Ornith-1.5-9B-DFlash-GGUF/Ornith-1.5-9B-DFlash-IQ4_XS.gguf
     --spec-draft-n-max 3
     --spec-draft-type-k q8_0
     --spec-draft-type-v q8_0
@@ -85,20 +85,20 @@ macros:
     --spec-ngram-mod-n-max 36
   llama-serve-gemma-26b: >-
     ${llama-serve}
-    --model c:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf
-    --mmproj c:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/mmproj-F16.gguf
-    --spec-draft-model c:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/mtp-gemma-4-26B-A4B-it.gguf
+    --model e:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf
+    --mmproj e:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/mmproj-F16.gguf
+    --spec-draft-model e:/models/unsloth/gemma-4-26B-A4B-it-qat-GGUF/mtp-gemma-4-26B-A4B-it.gguf
     ${cpu-moe-cache}
   llama-serve-gemma-12b: >-
     ${llama-serve}
-    --model c:/models/unsloth/gemma-4-12B-it-qat-GGUF/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf
-    --mmproj c:/models/unsloth/gemma-4-12B-it-qat-GGUF/mmproj-F16.gguf
-    --spec-draft-model c:/models/unsloth/gemma-4-12B-it-qat-GGUF/mtp-gemma-4-12B-it.gguf
+    --model e:/models/unsloth/gemma-4-12B-it-qat-GGUF/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf
+    --mmproj e:/models/unsloth/gemma-4-12B-it-qat-GGUF/mmproj-F16.gguf
+    --spec-draft-model e:/models/unsloth/gemma-4-12B-it-qat-GGUF/mtp-gemma-4-12B-it.gguf
   llama-serve-bonsai-25: >-
     ${llama} serve
     ${llama-args-base}
-    --model c:/models/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf
-    --mmproj c:/models/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/Ternary-Bonsai-2.5-27B-mmproj-Q8_0.gguf
+    --model e:/models/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf
+    --mmproj e:/models/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/Ternary-Bonsai-2.5-27B-mmproj-Q8_0.gguf
     --chat-template-file c:/Users/Stas/AppData/Roaming/llama-swap/qwen3.8_unsloth.jinja
     --batch-size 512
     --ubatch-size 512
@@ -110,7 +110,7 @@ macros:
     --spec-draft-type-v q4_0
 
   # Strata
-  strata: "c:/Users/Stas/AppData/Local/Programs/Strata/control"
+  strata: c:/Users/Stas/AppData/Local/Programs/Strata/control
   strata-serve: >-
     ${strata}/python/python.exe ${strata}/strata.py serve
     --engine strata
