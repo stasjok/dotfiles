@@ -143,6 +143,8 @@ models:
     capabilities:
       <<: *vision
       reasoning_efforts: [xhigh, high, low]
+    metadata:
+      default_reasoning_effort: high
 
   inkling-2-mini:
     name: Inkling-2-Mini
@@ -159,6 +161,8 @@ models:
     capabilities:
       <<: *text
       reasoning_efforts: [xhigh, high, medium, low, minimal]
+    metadata:
+      default_reasoning_effort: medium
 
   ornith-1.5-9b:
     name: Ornith-1.5-9B
