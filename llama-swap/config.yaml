@@ -6,6 +6,21 @@ globalConcurrencyLimit: 1
 apiKeys:
   - llama.cpp/api
 
+defs:
+  capabilities:
+    default: &capability-default
+      context: ${context}
+      tools: true
+      reasoning: true
+    vision: &vision
+      <<: *capability-default
+      in: [text, image]
+      out: [text]
+    text: &text
+      <<: *capability-default
+      in: [text]
+      out: [text]
+
 macros:
   # llama.cpp
   llama: c:/Users/Stas/AppData/Local/Programs/llama.cpp/llama.exe
@@ -125,15 +140,9 @@ models:
       ${strata-serve}
       --config c:/Users/Stas/AppData/Roaming/llama-swap/strata_qwen4.json
     checkEndpoint: /health
-    capabilities: &vision
-      in: [text, image]
-      out: [text]
-      tools: true
-      context: ${context}
-    metadata:
-      reasoning:
-        supported_efforts: [xhigh, high, low, none]
-        default_effort: high
+    capabilities:
+      <<: *vision
+      reasoning_efforts: [xhigh, high, low]
 
   inkling-2-mini:
     name: Inkling-2-Mini
@@ -148,14 +157,8 @@ models:
         top_k?: 0
         min_p?: 0.0
     capabilities:
-      in: [text]
-      out: [text]
-      tools: true
-      context: ${context}
-    metadata:
-      reasoning:
-        supported_efforts: [xhigh, high, medium, low, minimal, none]
-        default_effort: medium
+      <<: *text
+      reasoning_efforts: [xhigh, high, medium, low, minimal]
 
   ornith-1.5-9b:
     name: Ornith-1.5-9B
@@ -171,10 +174,6 @@ models:
         top_k?: 20
         min_p?: 0.0
     capabilities: *vision
-    metadata: &ornith-meta
-      reasoning:
-        supported_efforts: [default, none]
-        default_effort: default
 
   ornith-1.5-9b:vision:
     name: Ornith-1.5-9B (vision)
@@ -184,7 +183,6 @@ models:
     cmd: ${llama-serve-ornith-9b}
     filters: *ornith-sampling
     capabilities: *vision
-    metadata: *ornith-meta
 
   ornith-1.5-9b:context:
     name: Ornith-1.5-9B (context)
@@ -198,7 +196,6 @@ models:
       --spec-draft-model ""
     filters: *ornith-sampling
     capabilities: *vision
-    metadata: *ornith-meta
 
   ternary-bonsai-2.5-27b:
     name: Ternary-Bonsai-2.5-27B
@@ -215,11 +212,11 @@ models:
         temperature?: 1.0
         top_k?: 20
         min_p?: 0.0
-    capabilities: *vision
+    capabilities: &bonsai-capabilities
+      <<: *vision
+      reasoning_efforts: [xhigh, medium, low]
     metadata: &bonsai-meta
-      reasoning:
-        supported_efforts: [xhigh, medium, low, none]
-        default_effort: medium
+      default_reasoning_effort: medium
 
   ternary-bonsai-2.5-27b:vision:
     name: Ternary-Bonsai-2.5-27B (vision)
@@ -231,7 +228,7 @@ models:
       ${llama-serve-bonsai-25}
       --spec-type draft-mtp
     filters: *bonsai-sampling
-    capabilities: *vision
+    capabilities: *bonsai-capabilities
     metadata: *bonsai-meta
 
   ternary-bonsai-2.5-27b:context:
@@ -244,7 +241,7 @@ models:
       ${llama-serve-bonsai-25}
       --no-mmproj-offload
     filters: *bonsai-sampling
-    capabilities: *vision
+    capabilities: *bonsai-capabilities
     metadata: *bonsai-meta
 
   gemma-4-26b-a4b:
@@ -260,10 +257,6 @@ models:
         temperature?: 1.0
         top_k?: 64
     capabilities: *vision
-    metadata: &gemma-meta
-      reasoning:
-        supported_efforts: [default, none]
-        default_effort: default
 
   gemma-4-26b-a4b:vision:
     name: Gemma-4-26B-A4B (vision)
@@ -273,7 +266,6 @@ models:
     cmd: ${llama-serve-gemma-26b}
     filters: *gemma-sampling
     capabilities: *vision
-    metadata: *gemma-meta
 
   gemma-4-26b-a4b:context:
     name: Gemma-4-26B-A4B (context)
@@ -284,7 +276,6 @@ models:
     cmd: ${llama-serve-gemma-26b}
     filters: *gemma-sampling
     capabilities: *vision
-    metadata: *gemma-meta
 
   gemma-4-12b:
     name: Gemma-4-12B
@@ -298,7 +289,6 @@ models:
       --no-mmproj-offload
     filters: *gemma-sampling
     capabilities: *vision
-    metadata: *gemma-meta
 
   gemma-4-12b:vision:
     name: Gemma-4-12B (vision)
@@ -310,7 +300,6 @@ models:
     cmd: ${llama-serve-gemma-12b}
     filters: *gemma-sampling
     capabilities: *vision
-    metadata: *gemma-meta
 
   gemma-4-12b:context:
     name: Gemma-4-12B (context)
@@ -324,6 +313,5 @@ models:
       --no-mmproj-offload
     filters: *gemma-sampling
     capabilities: *vision
-    metadata: *gemma-meta
 
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mostlygeek/llama-swap/refs/tags/v278/docs/config-schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mostlygeek/llama-swap/refs/tags/v284/docs/config-schema.json
