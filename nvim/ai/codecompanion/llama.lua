@@ -7,22 +7,20 @@ local config = require("codecompanion.config")
 function transform_from_llamaswap(model)
   local capabilities = model.capabilities or {}
   local meta = vim.tbl_get(model, "meta", "llamaswap") or {}
-  local reasoning = meta.reasoning
+  local reasoning = meta.reasoning or {}
 
   local opts = {
-    can_reason = (reasoning and reasoning.supported) or false,
+    can_reason = reasoning.supported or false,
     can_use_tools = true,
     can_form_structured_outputs = true,
     has_vision = capabilities.vision or false,
   }
 
   -- Shape matches what the openrouter handler expects: { default, supported }
-  if reasoning and reasoning.supported then
-    opts.reasoning = {
-      default = meta.default_reasoning_effort,
-      supported = reasoning.efforts,
-    }
-  end
+  opts.reasoning = {
+    default = meta.default_reasoning_effort,
+    supported = reasoning.efforts,
+  }
 
   return model.id,
     {
@@ -84,15 +82,13 @@ return require("codecompanion.adapters").extend("openai_legacy", {
         self.parameters.stream_options = { include_usage = true }
       end
 
-      -- Only send a reasoning effort the selected model supports
-      local reasoning = model_opts(self, { async = false }).reasoning
-      if
-        self.parameters.reasoning_effort
-        and reasoning
-        and reasoning.supported
-        and not vim.tbl_contains(reasoning.supported, self.parameters.reasoning_effort)
-      then
-        self.parameters.reasoning_effort = reasoning.default or reasoning.supported[1]
+      -- Fill in the effort when schema resolution left it unset
+      -- (the async model list may not have been cached yet).
+      if not self.parameters.reasoning_effort then
+        local choices = model_opts(self, { async = false })
+        if choices.can_reason then
+          self.parameters.reasoning_effort = vim.tbl_get(choices, "reasoning", "default")
+        end
       end
 
       return require("codecompanion.adapters.http.openrouter").handlers.setup(self)
@@ -140,6 +136,7 @@ return require("codecompanion.adapters").extend("openai_legacy", {
         return vim.tbl_get(model_opts(self), "reasoning", "default")
       end,
       choices = function(self)
+        -- "none" tells the engine to disable reasoning, so it's always an option
         local supported = vim.tbl_get(model_opts(self), "reasoning", "supported")
         if supported then
           return vim.list_extend(vim.deepcopy(supported), { "none" })
