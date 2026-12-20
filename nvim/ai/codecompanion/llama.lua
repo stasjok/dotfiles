@@ -6,20 +6,21 @@ local config = require("codecompanion.config")
 ---@return string id, CodeCompanion.Adapter.ModelChoice entry
 function transform_from_llamaswap(model)
   local capabilities = model.capabilities or {}
-  local reasoning = vim.tbl_get(model, "meta", "llamaswap", "reasoning")
+  local meta = vim.tbl_get(model, "meta", "llamaswap") or {}
+  local reasoning = meta.reasoning
 
   local opts = {
-    can_reason = true,
+    can_reason = (reasoning and reasoning.supported) or false,
     can_use_tools = true,
     can_form_structured_outputs = true,
     has_vision = capabilities.vision or false,
   }
 
   -- Shape matches what the openrouter handler expects: { default, supported }
-  if reasoning and reasoning.supported_efforts then
+  if reasoning and reasoning.supported then
     opts.reasoning = {
-      default = reasoning.default_effort,
-      supported = reasoning.supported_efforts,
+      default = meta.default_reasoning_effort,
+      supported = reasoning.efforts,
     }
   end
 
@@ -55,10 +56,10 @@ local models_source = {
 ---Resolve the selected model's options ({ reasoning = {...}, has_vision, ... })
 ---@param self CodeCompanion.HTTPAdapter
 ---@param opts? { async?: boolean }
----@return table|nil
+---@return table
 local function model_opts(self, opts)
   local entry = adapter_utils.model_choice(self, opts)
-  return entry and entry.opts
+  return entry and entry.opts or {}
 end
 
 return require("codecompanion.adapters").extend("openai_legacy", {
@@ -84,8 +85,7 @@ return require("codecompanion.adapters").extend("openai_legacy", {
       end
 
       -- Only send a reasoning effort the selected model supports
-      local opts = model_opts(self, { async = false })
-      local reasoning = opts and opts.reasoning
+      local reasoning = model_opts(self, { async = false }).reasoning
       if
         self.parameters.reasoning_effort
         and reasoning
@@ -133,17 +133,18 @@ return require("codecompanion.adapters").extend("openai_legacy", {
       end,
     },
     reasoning_effort = {
-      enabled = true,
+      enabled = function(self)
+        return model_opts(self).can_reason or false
+      end,
       default = function(self)
-        local opts = model_opts(self)
-        return (opts and opts.reasoning and opts.reasoning.default) or "default"
+        return vim.tbl_get(model_opts(self), "reasoning", "default")
       end,
       choices = function(self)
-        local opts = model_opts(self)
-        if opts and opts.reasoning and opts.reasoning.supported then
-          return opts.reasoning.supported
+        local supported = vim.tbl_get(model_opts(self), "reasoning", "supported")
+        if supported then
+          return vim.list_extend(vim.deepcopy(supported), { "none" })
         end
-        return { "default", "minimal", "low", "medium", "high", "xhigh", "max", "none" }
+        return { "none" }
       end,
     },
     -- Default sampling parameters are configured per-model in llama-swap,
