@@ -146,6 +146,20 @@ models:
     metadata:
       default_reasoning_effort: high
 
+  qwen3.8-flash-next:
+    name: Qwen3.8-Flash-Next
+    macros:
+      context: 262144
+    cmd: >-
+      ${strata-serve}
+      --config c:/Users/Stas/AppData/Roaming/llama-swap/strata_qfn38.json
+    checkEndpoint: /health
+    capabilities:
+      <<: *vision
+      reasoning_efforts: [xhigh, medium, low]
+    metadata:
+      default_reasoning_effort: medium
+
   inkling-2-mini:
     name: Inkling-2-Mini
     cmd: >-

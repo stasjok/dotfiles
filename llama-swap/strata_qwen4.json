@@ -5,7 +5,7 @@
   "arch": "qwen4exp_q4_lite",
   "tokenizer": "E:\\models\\Strata\\packs\\qwen4-35b-a3b-ud-q4_k_xl\\tokenizer",
   "env": {
-    "STRATA_RESIDENT_HEADROOM_GIB": "4",
+    "STRATA_RESIDENT_HEADROOM_GIB": "0",
     "STRATA_RAM_KEEP_GIB": "0",
     "STRATA_ARENA_RAM_WAIT_S": "0",
     "STRATA_ADAPT_OVERLAP": "1",
